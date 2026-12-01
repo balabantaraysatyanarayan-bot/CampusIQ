@@ -1,0 +1,13 @@
+id,subject,exam,exam_days,time,room,marks
+1,Discrete Mathematics,Mid-semester,5,10:00 AM,Hall A,30
+2,Data Structures,Mid-semester,7,10:00 AM,Hall A,30
+3,Database Management Systems,Mid-semester,9,10:00 AM,Hall B,30
+4,Operating Systems,Mid-semester,11,10:00 AM,Hall B,30
+5,Computer Networks,Mid-semester,13,10:00 AM,Hall A,30
+6,Python Programming,Lab viva,16,02:00 PM,CS Lab 1,25
+7,Data Structures,Lab viva,18,02:00 PM,CS Lab 2,25
+8,Database Management Systems,Lab viva,20,02:00 PM,CS Lab 2,25
+9,Operating Systems,End-semester,45,10:00 AM,Main Hall,70
+10,Database Management Systems,End-semester,48,10:00 AM,Main Hall,70
+11,Discrete Mathematics,End-semester,51,10:00 AM,Main Hall,70
+12,Computer Networks,Class test,-6,11:00 AM,Room 202,20

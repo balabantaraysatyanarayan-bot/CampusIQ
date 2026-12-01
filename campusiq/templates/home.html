@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Power Smart Campus Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+
+  <!-- Live sky -->
+  <div class="sky" aria-hidden="true">
+    <span class="sun"></span>
+    <span class="cloud c1"></span>
+    <span class="cloud c2"></span>
+    <span class="cloud c3"></span>
+    <span class="cloud c4"></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <a class="logo" href="#home">
+      <span class="logo-mark">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span>Campus<b>IQ</b></span>
+    </a>
+
+    <nav class="links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="btn start" href="{{ url_for('chat') }}"><span>Get Started</span><i>→</i></a>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+
+    <!-- left pills -->
+    <div class="pills">
+      <a class="pill" href="{{ url_for('study') }}">
+        <span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span>Study Help
+      </a>
+      <a class="pill" href="{{ url_for('events') }}">
+        <span class="pi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>Events &amp; Notices
+      </a>
+      <a class="pill" href="{{ url_for('navigation') }}">
+        <span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Campus Navigation
+      </a>
+      <a class="pill" href="{{ url_for('college') }}">
+        <span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>College Info
+      </a>
+    </div>
+
+    <!-- robot mascot -->
+    <div class="robot" aria-hidden="true">
+      <div class="bubble"><i></i><i></i><i></i></div>
+      <svg viewBox="0 0 200 200">
+        <circle class="ring" cx="100" cy="100" r="92" fill="none" stroke="#7cc4ff" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="80" fill="rgba(255,255,255,.4)"/>
+        <line x1="100" y1="40" x2="100" y2="58" stroke="#2f6bff" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="100" cy="34" r="8" fill="#2f6bff"/>
+        <rect x="32" y="88" width="16" height="36" rx="8" fill="#2f6bff"/>
+        <rect x="152" y="88" width="16" height="36" rx="8" fill="#2f6bff"/>
+        <rect x="44" y="56" width="112" height="86" rx="36" fill="#fff" stroke="#cfe0ff" stroke-width="2"/>
+        <rect x="56" y="70" width="88" height="58" rx="28" fill="#0e2a6b"/>
+        <path d="M74 98q8-13 17 0" fill="none" stroke="#5ee6ff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M109 98q8-13 17 0" fill="none" stroke="#5ee6ff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M92 110q8 8 16 0" fill="none" stroke="#5ee6ff" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="78" y="142" width="44" height="22" rx="11" fill="#e4eeff"/>
+      </svg>
+    </div>
+
+    <!-- title -->
+    <div class="hero-copy">
+      <h1>
+        <span class="ai"><svg class="spark" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6L12 1Z" fill="currentColor"/></svg>AI</span> Power<br>
+        Smart Campus<br>
+        <span class="sm">Assistant</span>
+      </h1>
+      <div class="line"></div>
+      <p class="sub">Study help, timetables, library, campus directions and college info, all answered in one friendly chat.</p>
+
+      <div class="cta">
+        <a class="btn primary" href="{{ url_for('chat') }}">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+          <span>Start Chat</span>
+        </a>
+        <a class="btn ghost" href="{{ url_for('features') }}"><span>Explore Features</span></a>
+      </div>
+    </div>
+
+    <!-- campus scene -->
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8fd672"/><stop offset="1" stop-color="#5db65a"/>
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7db1ee"/><stop offset="1" stop-color="#3f74c4"/>
+          </linearGradient>
+          <pattern id="win" width="24" height="20" patternUnits="userSpaceOnUse">
+            <rect width="24" height="20" fill="#e6eef9"/>
+            <rect x="4" y="4" width="16" height="11" rx="2" fill="#9cc3f2"/>
+          </pattern>
+          <g id="tree">
+            <rect x="-4" y="40" width="8" height="42" rx="3" fill="#7a5a3c"/>
+            <circle cx="-22" cy="40" r="24" fill="#58b55b"/>
+            <circle cx="22" cy="40" r="24" fill="#3f9646"/>
+            <circle cx="0" cy="22" r="34" fill="#4aa34f"/>
+            <circle cx="-8" cy="10" r="20" fill="#66c466"/>
+          </g>
+        </defs>
+
+        <!-- back buildings -->
+        <rect x="700" y="150" width="62" height="32" fill="#d5e0f2"/>
+        <rect x="560" y="180" width="330" height="125" fill="url(#win)"/>
+        <rect x="556" y="172" width="338" height="10" fill="#c5d3ea"/>
+        <rect x="300" y="212" width="200" height="95" fill="url(#win)"/>
+        <rect x="296" y="204" width="208" height="9" fill="#c5d3ea"/>
+        <rect x="930" y="198" width="190" height="108" fill="url(#win)"/>
+        <rect x="926" y="190" width="198" height="9" fill="#c5d3ea"/>
+        <rect x="1120" y="150" width="200" height="156" fill="url(#win)"/>
+        <rect x="1116" y="142" width="208" height="9" fill="#c5d3ea"/>
+
+        <!-- left modern building -->
+        <rect x="-20" y="118" width="360" height="18" fill="#cdd8ec"/>
+        <rect x="0" y="136" width="320" height="172" fill="#eef3fb"/>
+        <rect x="40" y="150" width="190" height="150" fill="url(#glass)"/>
+        <g stroke="#eef3fb" stroke-width="3">
+          <line x1="87" y1="150" x2="87" y2="300"/><line x1="134" y1="150" x2="134" y2="300"/>
+          <line x1="181" y1="150" x2="181" y2="300"/><line x1="40" y1="225" x2="230" y2="225"/>
+        </g>
+        <rect x="30" y="300" width="210" height="8" fill="#dfe7f3"/>
+
+        <!-- ground + road -->
+        <path d="M0 300 C240 292 480 306 720 302 C960 298 1200 292 1440 300 V380 H0Z" fill="url(#grass)"/>
+        <path d="M470 380 C560 345 650 318 720 306 C790 318 900 345 1010 380Z" fill="#e2eaf6"/>
+
+        <!-- trees -->
+        <use href="#tree" transform="translate(340 224)"/>
+        <use href="#tree" transform="translate(505 232) scale(.9)"/>
+        <use href="#tree" transform="translate(910 230) scale(.95)"/>
+        <use href="#tree" transform="translate(1100 224)"/>
+        <use href="#tree" transform="translate(-10 138) scale(2.3)"/>
+        <use href="#tree" transform="translate(1395 196) scale(1.5)"/>
+
+        <!-- shrubs -->
+        <ellipse cx="150" cy="324" rx="95" ry="16" fill="#58b55b"/>
+        <ellipse cx="420" cy="322" rx="70" ry="12" fill="#4aa34f"/>
+        <ellipse cx="1040" cy="326" rx="80" ry="13" fill="#4aa34f"/>
+        <ellipse cx="1200" cy="332" rx="90" ry="14" fill="#58b55b"/>
+
+        <!-- lamp -->
+        <g transform="translate(1000 0)">
+          <rect x="-2.5" y="208" width="5" height="104" fill="#2b3a55"/>
+          <path d="M-13 208h26l-5-15h-16z" fill="#2b3a55"/>
+          <circle cx="0" cy="200" r="6" fill="#fff6c9"/>
+        </g>
+
+        <!-- sign -->
+        <rect x="1215" y="215" width="225" height="112" rx="6" fill="#6f84a8"/>
+        <rect x="1215" y="215" width="225" height="8" rx="4" fill="#8499bb"/>
+        <g font-family="Outfit, sans-serif" font-size="20" font-weight="500" letter-spacing="2.5" fill="#d6e3f8">
+          <text x="1240" y="256">LEARN</text>
+          <text x="1240" y="281">GROW</text>
+          <text x="1240" y="306">ACHIEVE</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= PAGE SHEET ================= -->
+  <div class="sheet">
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <span class="eyebrow">WHAT I CAN HELP WITH</span>
+      <h2>Everything on campus,<br><em>one chat away</em></h2>
+      <p class="lead">Pick a topic and just ask. Your assistant knows the way around.</p>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon"><svg class="ic" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+          <h3>Academic Queries</h3>
+          <p>Subjects, syllabus, assignments and study doubts answered in seconds.</p>
+          <a href="{{ url_for('academic') }}">Ask now <i>→</i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg></div>
+          <h3>Time Table &amp; Exam Info</h3>
+          <p>Class schedules and exam dates whenever you need them.</p>
+          <a href="{{ url_for('timetable') }}">Ask now <i>→</i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div>
+          <h3>Library</h3>
+          <p>Find books, check availability and know the library timings.</p>
+          <a href="{{ url_for('library') }}">Ask now <i>→</i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <h3>Campus Navigation</h3>
+          <p>Find any block, lab, hostel or canteen with simple directions.</p>
+          <a href="{{ url_for('navigation') }}">Ask now <i>→</i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div>
+          <h3>General Assistance</h3>
+          <p>Notices, events, fees and college info. Ask anything else too.</p>
+          <a href="{{ url_for('assistant') }}">Ask now <i>→</i></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="about">
+        <div class="about-text reveal">
+          <span class="eyebrow">ABOUT</span>
+          <h2>A friendly assistant<br><em>built for students</em></h2>
+          <p class="lead left">CampusIQ brings the things you look for every day into one simple chat, so you spend less time searching and more time learning.</p>
+          <div class="facts">
+            <div class="fact"><b>24/7</b><span>Always available</span></div>
+            <div class="fact"><b>5</b><span>Help areas</span></div>
+            <div class="fact"><b>1</b><span>Smart chat</span></div>
+          </div>
+        </div>
+
+        <div class="demo reveal">
+          <div class="demo-head">
+            <span class="av">AI</span>
+            <div><b>Campus Assistant</b><small><span class="dot"></span> online</small></div>
+          </div>
+          <div class="bub user">When is my next exam?</div>
+          <div class="bub bot">Check the exam schedule under Time Table &amp; Exam Info. Want me to open it?</div>
+          <div class="bub user">Where is the library?</div>
+          <div class="bub bot typing"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="contact">
+        <div class="contact-info reveal">
+          <span class="eyebrow">CONTACT</span>
+          <h2>Let's <em>talk</em></h2>
+          <p class="lead left">Questions, feedback or ideas? Send a message and we will get back to you.</p>
+          <ul class="info">
+            <li><span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>GITAM · Bhubaneswar, Odisha</li>
+            <li><span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span>Say hello, share an idea</li>
+          </ul>
+        </div>
+
+        <form class="form reveal" action="{{ url_for('contact') }}" method="post">
+          <label><span>Name</span><input type="text" name="name" required placeholder="Your name"></label>
+          <label><span>Email</span><input type="email" name="email" required placeholder="you@example.com"></label>
+          <label><span>Message</span><textarea name="message" required rows="4" placeholder="How can we help?"></textarea></label>
+          <button class="btn primary" type="submit"><span>Send Message</span></button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© CampusIQ · AI Power Smart Campus Assistant</p>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* ============ CampusIQ · navigation.css ============
+   Extra styles for Campus Navigation. Load AFTER study.css
+   (it reuses --t, --t-long, --ease and other variables from there). */
+
+/* ---------- Hero map card ---------- */
+.map .av { font-size: 1.3rem; }
+.map-svg { width: 100%; height: auto; display: block; border-radius: 18px; background: rgba(4,6,13,.55); border: 1px solid var(--line); }
+
+.m-road { fill: none; stroke: rgba(150,185,255,.16); stroke-width: 16; }
+.m-block {
+  fill: rgba(47,107,255,.18); stroke: rgba(120,160,255,.45); stroke-width: 1.5;
+  transition: fill var(--t) var(--ease), stroke var(--t) var(--ease);
+}
+.m-block:hover { fill: rgba(56,225,255,.28); stroke: var(--cyan); }
+.m-label { fill: #eaf1ff; font-family: var(--head); font-size: 13px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.m-small { fill: #93a3c4; font-family: var(--body); font-size: 11px; }
+
+.m-route {
+  fill: none; stroke: var(--cyan); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 9;
+  filter: drop-shadow(0 0 6px rgba(56,225,255,.9)); animation: dash 1.6s linear infinite;
+}
+@keyframes dash { to { stroke-dashoffset: -30; } }
+
+.pin .dotp { fill: #3ddc84; filter: drop-shadow(0 0 6px #3ddc84); }
+.pin.end .dotp { fill: var(--cyan); filter: drop-shadow(0 0 6px var(--cyan)); }
+.pin .pulse { fill: none; stroke: #3ddc84; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.2s ease-out infinite; }
+.pin.end .pulse { stroke: var(--cyan); animation-delay: -1s; }
+@keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+
+.route-info {
+  display: flex; align-items: center; gap: 12px; margin-top: 4px; padding: 12px 14px; border-radius: 18px;
+  background: rgba(255,255,255,.05); border: 1px solid var(--line);
+  transition: transform var(--t) var(--ease), border-color var(--t) var(--ease), background var(--t) var(--ease), box-shadow var(--t-long) var(--ease);
+}
+.route-info:hover { transform: translateY(-3px); border-color: var(--cyan); background: var(--glass2); box-shadow: 0 16px 34px -16px rgba(56,225,255,.6); }
+.route-info b { display: block; color: #fff; font-family: var(--head); font-weight: 600; font-size: .98rem; line-height: 1.25; }
+.route-info small { color: var(--muted); font-size: .8rem; }
+.r-ic {
+  flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 1.2rem;
+  color: var(--cyan); background: rgba(47,107,255,.2); border: 1px solid var(--line);
+}
+
+/* ---------- Search ---------- */
+.search {
+  position: relative; display: block; max-width: 560px; margin: 34px auto 0; text-align: left;
+}
+.search .ic {
+  position: absolute; left: 20px; top: 50%; translate: 0 -50%; font-size: 1.2rem; color: var(--cyan); pointer-events: none;
+}
+.search input {
+  width: 100%; padding: 16px 22px 16px 52px; border-radius: 999px; font-family: inherit; font-size: 1rem; color: #fff; outline: none;
+  background: var(--glass); border: 1.5px solid var(--line); backdrop-filter: blur(14px);
+  transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease), background var(--t) var(--ease), transform var(--t) var(--ease);
+}
+.search input::placeholder { color: #6b7ba0; }
+.search input:hover { border-color: rgba(120,160,255,.45); }
+.search input:focus {
+  border-color: var(--cyan); background: rgba(255,255,255,.08); transform: translateY(-2px);
+  box-shadow: 0 0 0 4px rgba(56,225,255,.15), 0 0 40px -8px rgba(56,225,255,.55);
+}
+
+/* ---------- Filter bar ---------- */
+.toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+.toolbar .chip { font-family: var(--body); cursor: pointer; }
+.toolbar .chip.on {
+  color: #fff; border-color: var(--cyan); background: linear-gradient(135deg, rgba(47,107,255,.5), rgba(56,225,255,.28));
+  box-shadow: 0 14px 36px -14px rgba(56,225,255,.7);
+}
+
+.item.hide { display: none; }
+.empty { display: none; margin-top: 40px; color: var(--muted); }
+.empty.show { display: block; }
+
+/* ---------- Place cards ---------- */
+.cards.places { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.place .top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; }
+.place .icon { margin-bottom: 18px; }
+
+.meta { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; position: relative; font-size: .85rem; color: var(--muted); }
+.meta li { display: flex; align-items: center; gap: 8px; }
+.meta .ic { color: var(--cyan); font-size: 1.05rem; flex: none; }
+
+/* ---------- Colour badges ---------- */
+.bd {
+  display: inline-block; padding: 5px 13px; border-radius: 999px; font-size: .72rem; font-weight: 600; letter-spacing: .06em; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.bd.academic { color: #7fd6ff; background: rgba(56,225,255,.12); border-color: rgba(56,225,255,.3); }
+.bd.lab      { color: #b79cff; background: rgba(139,92,246,.14); border-color: rgba(139,92,246,.35); }
+.bd.hostel   { color: #6ee7a8; background: rgba(61,220,132,.12); border-color: rgba(61,220,132,.3); }
+.bd.food     { color: #ffb36b; background: rgba(255,159,67,.12); border-color: rgba(255,159,67,.3); }
+.bd.service  { color: #8fb5ff; background: rgba(47,107,255,.16); border-color: rgba(90,162,255,.35); }
+
+/* ---------- Try-asking chips (links) ---------- */
+.try .chip { display: inline-block; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .search input { padding-left: 48px; }
+}

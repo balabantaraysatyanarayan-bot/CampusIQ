@@ -1,0 +1,37 @@
+/* ============ CampusIQ · more.css ============
+   Extra styles for Academic, Time Table, Library, General Assistance and Contact.
+   Load AFTER study.css, logic.css and college.css */
+
+.sheet > .result, .sheet > div > .result { max-width: 1180px; margin-left: auto; margin-right: auto; padding: 0 24px; }
+.sheet > .result .result-title, .sheet > div > .result .result-title { margin-top: 0; }
+
+/* subject cards (Academic) */
+.dept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 34px; text-align: left; }
+.subj { display: flex; flex-direction: column; gap: 12px; color: inherit; }
+.subj h3 { font-family: var(--head); font-size: 1.15rem; color: #fff; font-weight: 600; line-height: 1.3; }
+.subj.picked { border-color: var(--cyan); box-shadow: 0 0 40px -12px rgba(56,225,255,.6); }
+.dept-code { display: inline-block; align-self: flex-start; padding: 5px 14px; border-radius: 999px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; color: var(--cyan); background: rgba(47,107,255,.2); border: 1px solid rgba(56,225,255,.35); }
+.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mini-stats div { padding: 12px 8px; border-radius: 16px; text-align: center; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.mini-stats b { display: block; font-family: var(--head); font-size: 1.35rem; color: #fff; line-height: 1.2; }
+.mini-stats span { font-size: .72rem; color: var(--muted); letter-spacing: .04em; }
+.lvl { font-size: 1.05rem !important; }
+.lvl.easy { color: #3ddc84 !important; }
+.lvl.medium { color: #ffb86b !important; }
+.lvl.hard { color: #ff7ac6 !important; }
+
+/* status pills, tags, sample note */
+.st { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 600; border: 1px solid var(--line); white-space: nowrap; }
+.st.overdue { color: #ff7ac6; background: rgba(255,122,198,.12); border-color: rgba(255,122,198,.4); }
+.st.soon { color: #ffb86b; background: rgba(255,184,107,.12); border-color: rgba(255,184,107,.4); }
+.st.upcoming { color: #3ddc84; background: rgba(61,220,132,.12); border-color: rgba(61,220,132,.4); }
+.st.done { color: var(--muted); background: rgba(255,255,255,.05); }
+.tagmini { margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: .68rem; font-weight: 700; color: var(--cyan); background: rgba(56,225,255,.12); border: 1px solid var(--line); }
+.sample-tag { display: inline-block; margin-top: 18px; padding: 7px 16px; border-radius: 999px; font-size: .78rem; color: #ffd9a3; background: rgba(255,170,60,.1); border: 1px solid rgba(255,170,60,.3); }
+tr.cls.now td { background: rgba(255,184,107,.1); }
+tr.cls.next td { background: rgba(61,220,132,.08); }
+tr.cls.done td { opacity: .5; }
+.dot.off { background: #ff7ac6; box-shadow: 0 0 10px #ff7ac6; animation: none; }
+.chat-link { display: inline-block; margin-top: 4px; color: var(--cyan); font-weight: 600; transition: transform var(--t) var(--ease), text-shadow var(--t) var(--ease); }
+.chat-link:hover { transform: translateX(6px); text-shadow: 0 0 16px rgba(56,225,255,.8); }
+.section .stack { margin-top: 30px; }

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library · CampusIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/study.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/logic.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/college.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/more.css') }}">
+</head>
+
+<body>
+
+  <!-- Live background -->
+  <div class="sky" aria-hidden="true">
+    <span class="glow-top"></span>
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <a class="logo" href="{{ url_for('home') }}">
+      <span class="logo-mark">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span>Campus<b>IQ</b></span>
+    </a>
+
+    <a class="btn start" href="{{ url_for('home') }}"><span>Back to home</span><i>→</i></a>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+
+      <div class="ph-copy">
+        <p class="crumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><b>Library</b></p>
+        <h1>
+          <span class="ai"><svg class="spark" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6L12 1Z" fill="currentColor"/></svg>Central</span><br>Library
+        </h1>
+        <div class="line"></div>
+        <p class="sub">Search books, see which are on the shelf, check the library timings and work out a late fine.</p>
+        <div class="cta">
+          <a class="btn primary" href="#books"><span>Find a Book</span><i>→</i></a>
+          <a class="btn ghost" href="{{ url_for('navigation', start='gate', goal='library') }}"><span>Show Route</span></a>
+        </div>
+      </div>
+
+      <div class="ph-visual">
+        <span class="tag t1"><span class="tick">✓</span> Search books</span>
+        <span class="tag t2"><span class="spk">✦</span> Late fine</span>
+
+        <div class="demo">
+          <div class="demo-head">
+            <span class="av"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span>
+            <div><b>{{ 'Open now' if is_open else 'Closed now' }}</b>
+              <small><span class="dot {{ '' if is_open else 'off' }}"></span>{% if today_row.closed %}closed all day on {{ today_name }}{% else %}{{ today_name }}: {{ today_row.open }} - {{ today_row.close }}{% endif %}</small></div>
+          </div>
+          <div class="fact-row"><span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span><div><small>Book titles</small><b>{{ stats.titles }}</b></div></div>
+          <div class="fact-row"><span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><div><small>Total copies</small><b>{{ stats.copies }}</b></div></div>
+          <div class="fact-row"><span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>On the shelf</small><b>{{ stats.on_shelf }}</b></div></div>
+          <div class="fact-row"><span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span><div><small>Titles all issued</small><b>{{ stats.out }}</b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sheet">
+
+<section id="books" class="section">
+  <span class="eyebrow">FIND A BOOK</span>
+  <h2>Search the <em>shelves</em></h2>
+
+  <form class="glass form" style="margin-top:34px" method="get" action="{{ url_for('library') }}#results">
+    <div class="form-row">
+      <label class="field"><span>Title, author or subject</span>
+        <input type="search" name="q" placeholder="Example: operating, Tanenbaum, python" value="{{ q }}" autocomplete="off">
+      </label>
+      <label class="field"><span>Subject</span>
+        <select name="subject">
+          <option value="all">All subjects</option>
+          {% for s in subjects %}<option value="{{ s }}" {{ 'selected' if s == subject }}>{{ s }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="field"><span>Show</span>
+        <select name="avail">
+          <option value="all" {{ 'selected' if avail == 'all' }}>All books</option>
+          <option value="yes" {{ 'selected' if avail == 'yes' }}>Only available now</option>
+        </select>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit"><span>Search</span><i>→</i></button>
+      <a class="reset" href="{{ url_for('library') }}#books">Reset</a>
+    </div>
+  </form>
+</section>
+
+<div id="results" class="result">
+  <h3 class="result-title"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/></svg>{{ results|length }} book{{ '' if results|length == 1 else 's' }} found</h3>
+  {% if results %}
+  <div class="stack">
+    {% for b in results %}
+    <article class="glass answer">
+      <div class="answer-top">
+        <h4>{{ b.title }}</h4>
+        <span class="st {{ 'overdue' if b.state == 'none' else 'soon' if b.state == 'low' else 'upcoming' }}">{{ 'All issued' if b.state == 'none' else 'Only ' ~ b.available ~ ' left' if b.state == 'low' else b.available ~ ' available' }}</span>
+      </div>
+      <p>by {{ b.author }} · {{ b.subject }} · Shelf <b>{{ b.shelf }}</b></p>
+      <div class="meter"><i style="width: {{ b.percent }}%"></i></div>
+      <span class="match">{{ b.available }} of {{ b.copies }} copies on the shelf</span>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="alert">No book matches. Try a shorter word, or choose All subjects.</div>
+  {% endif %}
+  <span class="sample-tag">Sample books from data/books.csv. Replace with your library catalogue.</span>
+</div>
+
+<section class="section">
+  <div class="grid-2">
+    <div class="chart-box"><h4>Copies by subject</h4><img src="{{ chart }}" alt="Stacked bar chart of copies on the shelf and issued"></div>
+    <div>
+      <h3 class="card-title">Library timings</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>DAY</th><th>OPEN</th><th>CLOSE</th></tr></thead>
+          <tbody>
+            {% for h in hours %}
+            <tr class="cls {{ 'now' if h.today }}"><td>{{ h.day }}{% if h.today %} <span class="tagmini">TODAY</span>{% endif %}</td>
+              <td>{{ h.open or 'Closed' }}</td><td>{{ h.close or '-' }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fine" class="section">
+  <span class="eyebrow">LATE FINE</span>
+  <h2>Check your <em>fine</em></h2>
+  <p class="lead">A book can be kept for 14 days. After that a fine is added for every extra day.</p>
+
+  <form class="glass form" style="margin-top:34px" method="get" action="{{ url_for('library') }}#fine-result">
+    <div class="form-row">
+      <label class="field"><span>Days you kept the book</span>
+        <input type="number" name="kept" min="0" max="365" placeholder="e.g. 20" value="{{ kept }}">
+      </label>
+      <label class="field"><span>Fine per late day (Rs.)</span>
+        <input type="number" name="rate" min="0" max="100" step="0.5" value="{{ rate }}">
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit"><span>Calculate</span><i>→</i></button>
+      <a class="reset" href="{{ url_for('library') }}#fine">Reset</a>
+    </div>
+  </form>
+</section>
+
+<div id="fine-result">
+{% if fine %}
+  <div class="result">
+    <div class="sum-row">
+      <div class="sum"><b>{{ fine.kept }}</b>days kept</div>
+      <div class="sum"><b>{{ fine.late }}</b>late days</div>
+      <div class="sum"><b>Rs. {{ fine.amount|inr }}</b>{{ 'no fine, returned in time' if fine.late == 0 else 'fine to pay' }}</div>
+    </div>
+  </div>
+{% endif %}
+</div>
+
+      <footer class="footer">
+        <p>© CampusIQ · AI Power Smart Campus Assistant</p>
+      </footer>
+    </div>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+id,title,author,subject,copies,available,shelf
+1,Database System Concepts,Silberschatz and Korth,Database Management Systems,8,5,A-12
+2,Fundamentals of Database Systems,Elmasri and Navathe,Database Management Systems,6,0,A-12
+3,Operating System Concepts,Silberschatz and Galvin,Operating Systems,10,7,B-03
+4,Modern Operating Systems,Andrew Tanenbaum,Operating Systems,5,2,B-03
+5,Data Structures Using C,Reema Thareja,Data Structures,12,9,C-07
+6,Introduction to Algorithms,Cormen and Leiserson,Design and Analysis of Algorithms,7,3,C-09
+7,Fundamentals of Algorithms,Horowitz and Sahni,Design and Analysis of Algorithms,6,4,C-09
+8,Computer Networks,Andrew Tanenbaum,Computer Networks,9,6,D-02
+9,Data Communications and Networking,Behrouz Forouzan,Computer Networks,8,0,D-02
+10,Let Us C,Yashavant Kanetkar,Programming in C,15,11,E-01
+11,The C Programming Language,Kernighan and Ritchie,Programming in C,5,3,E-01
+12,Python Crash Course,Eric Matthes,Python Programming,10,6,F-05
+13,Python for Data Analysis,Wes McKinney,Python Programming,6,1,F-05
+14,Pattern Recognition and Machine Learning,Christopher Bishop,Machine Learning,4,2,G-04
+15,Hands-On Machine Learning,Aurelien Geron,Machine Learning,7,3,G-04
+16,Discrete Mathematics and Its Applications,Kenneth Rosen,Discrete Mathematics,9,5,H-06
+17,Higher Engineering Mathematics,B. S. Grewal,Engineering Mathematics-I,14,10,H-01
+18,Concepts of Physics,H. C. Verma,Engineering Physics,11,8,I-03
+19,Digital Design,Morris Mano,Digital Logic,8,5,J-02
+20,Software Engineering,Roger Pressman,Software Engineering,6,0,K-01

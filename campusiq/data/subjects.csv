@@ -1,0 +1,61 @@
+semester,subject,unit_no,unit_title,topics,difficulty
+1,Engineering Mathematics-I,1,Differential Calculus,"limits, derivatives, Taylor series",3
+1,Engineering Mathematics-I,2,Integral Calculus,"definite integrals, applications, beta-gamma",3
+1,Engineering Mathematics-I,3,Matrices,"rank, eigenvalues, Cayley-Hamilton",4
+1,Engineering Mathematics-I,4,Sequences and Series,"convergence tests, power series",3
+1,Programming in C,1,Basics and Control Flow,"data types, operators, loops, conditionals",1
+1,Programming in C,2,Functions and Recursion,"call by value, recursion, scope",2
+1,Programming in C,3,Arrays and Strings,"1D/2D arrays, string functions",2
+1,Programming in C,4,Pointers,"pointer arithmetic, dynamic memory",4
+1,Programming in C,5,Structures and Files,"struct, union, file handling",3
+1,Engineering Physics,1,Waves and Optics,"interference, diffraction, polarization",3
+1,Engineering Physics,2,Quantum Basics,"wave-particle duality, Schrodinger equation",4
+1,Engineering Physics,3,Lasers and Fibre Optics,"laser action, optical fibres",2
+1,Engineering Physics,4,Semiconductor Physics,"bands, p-n junction",3
+2,Data Structures,1,Arrays and Linked Lists,"singly, doubly, circular lists",2
+2,Data Structures,2,Stacks and Queues,"push/pop, expression evaluation, circular queue",2
+2,Data Structures,3,Trees,"binary trees, BST, traversals, AVL",4
+2,Data Structures,4,Graphs,"BFS, DFS, shortest path, spanning tree",5
+2,Data Structures,5,Searching and Sorting,"binary search, merge, quick, heap sort",3
+2,Digital Logic,1,Number Systems,"binary, octal, hex, complements",1
+2,Digital Logic,2,Boolean Algebra,"laws, K-map simplification",3
+2,Digital Logic,3,Combinational Circuits,"adders, multiplexers, decoders",3
+2,Digital Logic,4,Sequential Circuits,"flip-flops, counters, registers",4
+3,Database Management Systems,1,Introduction and ER Model,"DBMS vs file system, ER diagrams",2
+3,Database Management Systems,2,Relational Model and SQL,"keys, relational algebra, SQL queries, joins",3
+3,Database Management Systems,3,Normalization,"functional dependencies, 1NF to BCNF",4
+3,Database Management Systems,4,Transactions,"ACID, schedules, serializability",4
+3,Database Management Systems,5,Concurrency and Recovery,"locking, deadlock, logging",5
+3,Operating Systems,1,OS Introduction,"system calls, kernel, process states",2
+3,Operating Systems,2,CPU Scheduling,"FCFS, SJF, round robin, priority",3
+3,Operating Systems,3,Synchronization,"critical section, semaphores, deadlock",5
+3,Operating Systems,4,Memory Management,"paging, segmentation, virtual memory",4
+3,Operating Systems,5,File Systems and I/O,"allocation methods, disk scheduling",3
+3,Discrete Mathematics,1,Logic and Proofs,"propositions, predicates, induction",3
+3,Discrete Mathematics,2,"Sets, Relations, Functions","equivalence, partial order, mappings",3
+3,Discrete Mathematics,3,Combinatorics,"permutations, pigeonhole, recurrences",4
+3,Discrete Mathematics,4,Graph Theory,"paths, trees, colouring, planarity",4
+4,Computer Networks,1,Network Basics,"OSI and TCP/IP models, topologies",2
+4,Computer Networks,2,Data Link Layer,"framing, error detection, MAC protocols",3
+4,Computer Networks,3,Network Layer,"IP addressing, subnetting, routing",4
+4,Computer Networks,4,Transport Layer,"TCP, UDP, congestion control",4
+4,Computer Networks,5,Application Layer,"HTTP, DNS, SMTP",2
+4,Design and Analysis of Algorithms,1,Complexity Analysis,"Big-O, recurrences, master theorem",3
+4,Design and Analysis of Algorithms,2,Divide and Conquer,"merge sort, quick sort, Strassen",3
+4,Design and Analysis of Algorithms,3,Greedy Methods,"knapsack, Huffman, MST",4
+4,Design and Analysis of Algorithms,4,Dynamic Programming,"LCS, matrix chain, 0/1 knapsack",5
+4,Design and Analysis of Algorithms,5,NP Completeness,"P vs NP, reductions",5
+4,Python Programming,1,Python Basics,"types, operators, control flow",1
+4,Python Programming,2,Functions and Modules,"def, lambda, packages",2
+4,Python Programming,3,Data Structures in Python,"list, tuple, dict, set",2
+4,Python Programming,4,OOP in Python,"classes, inheritance, dunder methods",3
+4,Python Programming,5,Files and Libraries,"file I/O, NumPy, Pandas intro",3
+5,Machine Learning,1,Introduction to ML,"supervised vs unsupervised, bias-variance",2
+5,Machine Learning,2,Regression,"linear and logistic regression, gradient descent",3
+5,Machine Learning,3,Classification Models,"KNN, decision trees, SVM",4
+5,Machine Learning,4,Clustering and Dimensionality Reduction,"K-means, PCA",4
+5,Machine Learning,5,Model Evaluation,"cross-validation, precision, recall, ROC",3
+5,Software Engineering,1,Process Models,"waterfall, agile, scrum",2
+5,Software Engineering,2,Requirements and Design,"SRS, UML, design patterns",3
+5,Software Engineering,3,Testing,"unit, integration, black-box, white-box",3
+5,Software Engineering,4,Project Management,"estimation, risk, configuration",2

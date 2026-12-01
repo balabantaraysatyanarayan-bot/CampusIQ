@@ -1,0 +1,15 @@
+id,subject,title,kind,due_days,marks
+1,Engineering Mathematics-I,Matrices problem set,Assignment,-1,10
+2,Programming in C,Pointers and arrays lab record,Lab record,2,15
+3,Data Structures,Linked list implementation,Assignment,3,20
+4,Data Structures,Tree traversal quiz,Quiz,6,10
+5,Database Management Systems,ER diagram and normalization,Assignment,4,20
+6,Operating Systems,CPU scheduling simulation,Mini project,9,25
+7,Computer Networks,Subnetting worksheet,Assignment,5,10
+8,Design and Analysis of Algorithms,Sorting complexity report,Report,12,15
+9,Python Programming,Pandas data cleaning task,Assignment,7,20
+10,Machine Learning,Linear regression notebook,Mini project,14,30
+11,Software Engineering,SRS document draft,Report,10,20
+12,Digital Logic,K-map practice sheet,Assignment,-3,10
+13,Discrete Mathematics,Graph theory problems,Assignment,8,10
+14,Engineering Physics,Optics numerical problems,Assignment,1,10

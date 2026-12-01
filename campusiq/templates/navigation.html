@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Navigation · CampusIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/study.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/logic.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navigation.css') }}">
+</head>
+
+<body>
+
+  <!-- Live background -->
+  <div class="sky" aria-hidden="true">
+    <span class="glow-top"></span>
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <a class="logo" href="{{ url_for('home') }}">
+      <span class="logo-mark">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span>Campus<b>IQ</b></span>
+    </a>
+
+    <a class="btn start" href="{{ url_for('home') }}"><span>Back to home</span><i>→</i></a>
+  </header>
+
+  <main>
+
+    <!-- Page hero -->
+    <section class="page-hero">
+
+      <div class="ph-copy">
+        <p class="crumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><b>Campus Navigation</b></p>
+
+        <h1>
+          <span class="ai"><svg class="spark" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6L12 1Z" fill="currentColor"/></svg>Campus</span><br>Navigation
+        </h1>
+        <div class="line"></div>
+        <p class="sub">New on campus? Find any block, lab, hostel or canteen in seconds, with simple directions to get you there.</p>
+
+        <div class="cta">
+          <a class="btn primary" href="#route">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Find a Route</span>
+          </a>
+          <a class="btn ghost" href="#places"><span>Browse Places</span></a>
+        </div>
+      </div>
+
+      <div class="ph-visual">
+        <span class="tag t1"><span class="tick">✓</span> {{ 'Route found' if route else 'Shortest path' }}</span>
+        <span class="tag t2"><span class="spk">✦</span> {{ (route.minutes ~ ' min walk') if route else (options|length ~ ' places') }}</span>
+
+        <div class="demo map">
+          <div class="demo-head">
+            <span class="av">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+            </span>
+            <div><b>Campus Map</b><small><span class="dot"></span> live route</small></div>
+          </div>
+
+          <img class="map-svg" src="{{ map }}" alt="Campus map">
+
+          <div class="route-info">
+            <span class="r-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg></span>
+            {% if route %}
+            <div><b>{{ start_name }} → {{ goal_name }}</b><small>{{ route.metres }} m · {{ route.minutes }} min walk</small></div>
+            {% else %}
+            <div><b>Choose a start and a goal</b><small>The route will be drawn on this map</small></div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sheet">
+
+      <!-- Route finder -->
+      <section id="route" class="section">
+        <span class="eyebrow">ROUTE FINDER</span>
+        <h2>Where do you want<br><em>to go?</em></h2>
+        <p class="lead">Pick where you are and where you want to go. Python finds the shortest walking route.</p>
+
+        <form class="glass form" style="margin-top:34px" method="get" action="{{ url_for('navigation') }}#route-result">
+          <div class="form-row">
+            <label class="field"><span>I am at</span>
+              <select name="start">
+                <option value="">Choose a place</option>
+                {% for o in options %}<option value="{{ o.id }}" {{ 'selected' if o.id == start }}>{{ o.name }}</option>{% endfor %}
+              </select>
+            </label>
+            <label class="field"><span>I want to go to</span>
+              <select name="goal">
+                <option value="">Choose a place</option>
+                {% for o in options %}<option value="{{ o.id }}" {{ 'selected' if o.id == goal }}>{{ o.name }}</option>{% endfor %}
+              </select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit"><span>Show Route</span><i>→</i></button>
+            {% if start or goal %}<a class="reset" href="{{ url_for('navigation') }}#route">Clear</a>{% endif %}
+          </div>
+        </form>
+      </section>
+
+      <div id="route-result" class="section" style="padding-top:0">
+        <div class="result">
+          {% if route_error %}<div class="alert">{{ route_error }}</div>{% endif %}
+
+          {% if route %}
+            <h3 class="result-title"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ start_name }} → {{ goal_name }}</h3>
+            <div class="route-top">
+              <div class="sum"><b>{{ route.metres }} m</b>distance</div>
+              <div class="sum"><b>{{ route.minutes }} min</b>walking time</div>
+              <div class="sum"><b>{{ route.steps|length }}</b>steps</div>
+            </div>
+          {% endif %}
+
+          <div class="grid-2">
+            <div class="chart-box">
+              <h4>{{ 'Your route' if route else 'Campus map' }}</h4>
+              <img src="{{ map }}" alt="Map of the campus{{ ' with the route highlighted' if route }}">
+              <p class="note">Sample map from data/places.csv and data/edges.csv. Green is the start, pink is the destination.</p>
+            </div>
+
+            {% if route %}
+            <ol class="route-steps">
+              <li><div><b>Start at {{ start_name }}</b></div></li>
+              {% for s in route.steps %}
+              <li><div><b>Walk {{ s.direction }} for {{ s.metres }} m</b><small>to {{ s.to }}</small></div></li>
+              {% endfor %}
+              <li class="done"><div><b>You have arrived</b><small>{{ goal_name }}</small></div></li>
+            </ol>
+            {% else %}
+            <div class="glass"><h3 class="card-title">How to use</h3>
+              <p class="hint">Pick your starting place and your destination, then press Show Route. The map will highlight the shortest road to walk, and the steps will appear here.</p>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + filter -->
+      <section id="places" class="section">
+        <span class="eyebrow">FIND A PLACE</span>
+        <h2>Search any<br><em>place</em></h2>
+        <p class="lead">Search by name, or pick a category below.</p>
+
+        <form method="get" action="{{ url_for('navigation') }}#places-list">
+          <input type="hidden" name="type" value="{{ ptype }}">
+          <label class="search">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" name="q" value="{{ q }}" placeholder="Search library, lab, canteen…" autocomplete="off">
+          </label>
+        </form>
+
+        <div class="toolbar">
+          <a class="chip {{ 'on' if ptype == 'all' }}" href="{{ url_for('navigation', q=q) }}#places-list">All</a>
+          {% for t in types %}
+          <a class="chip {{ 'on' if ptype == t }}" href="{{ url_for('navigation', type=t, q=q) }}#places-list">{{ t }}</a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="places-list" class="section" style="padding-top:0">
+        {% if places %}
+        <div class="cards places">
+          {% for p in places %}
+          <article class="card place item reveal">
+            <div class="top">
+              <div class="icon"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+              <span class="bd {{ p.type|lower }}">{{ p.type }}</span>
+            </div>
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.description }}</p>
+            <ul class="meta">
+              <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ p.hours }}</li>
+            </ul>
+            {% if p.id != 'gate' %}<a href="{{ url_for('navigation', start='gate', goal=p.id) }}#route-result">Get directions <i>→</i></a>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        <p class="note">{{ places|length }} place{{ '' if places|length == 1 else 's' }} shown. Edit data/places.csv to match your campus.</p>
+        {% else %}
+          <div class="alert" style="margin-top:30px">No place matches your search. Try another word or choose “All”.</div>
+        {% endif %}
+      </section>
+
+      <!-- Try asking -->
+      <section class="section">
+        <span class="eyebrow">TRY ASKING</span>
+        <h2>Just ask, <em>we'll guide you</em></h2>
+
+        <div class="try">
+          <a class="chip" href="{{ url_for('chat', q='Where is the library?') }}">Where is the library?</a>
+          <a class="chip" href="{{ url_for('chat', q='How do I reach the CSE lab?') }}">How do I reach the CSE lab?</a>
+          <a class="chip" href="{{ url_for('chat', q='Where is the canteen?') }}">Where is the canteen?</a>
+          <a class="chip" href="{{ url_for('chat', q='Which way to the hostels?') }}">Which way to the hostels?</a>
+          <a class="chip" href="{{ url_for('chat', q='Where is the administrative block?') }}">Where is the admin block?</a>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section">
+        <div class="band">
+          <h2>Lost on campus?</h2>
+          <p>Ask your campus assistant. It will tell you the way, step by step.</p>
+          <a class="btn primary" href="{{ url_for('chat') }}"><span>Ask for Directions</span><i class="arrow">→</i></a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>© CampusIQ · AI Power Smart Campus Assistant</p>
+      </footer>
+    </div>
+
+  </main>
+</body>
+</html>

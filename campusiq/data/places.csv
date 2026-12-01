@@ -1,0 +1,15 @@
+id,name,type,x,y,description,hours
+gate,Main Gate,Entry,0,0,Main entrance with the security desk and visitor entry.,Open 24 hours
+j1,Gate Junction,Junction,0,70,,
+j2,Central Junction,Junction,0,170,,
+j3,West Junction,Junction,-130,170,,
+j4,East Junction,Junction,140,170,,
+main,Main Block,Academic,0,225,"Classrooms, administrative office and the principal's office.",9:00 AM - 5:00 PM
+library,Central Library,Academic,-130,230,"Books, journals, reading rooms and the digital library.",8:00 AM - 8:00 PM
+cslab,CS Lab Block,Lab,140,230,"Programming, DBMS and project labs.",9:00 AM - 5:00 PM
+boys,Boys Hostel,Hostel,-270,170,"Rooms, mess and common room.",Open 24 hours
+girls,Girls Hostel,Hostel,-250,70,"Rooms, mess and common room with security.",Open 24 hours
+medical,Medical Room,Service,-90,70,First aid and a visiting doctor.,9:00 AM - 5:00 PM
+canteen,Canteen,Food,150,100,"Meals, snacks, tea and coffee.",8:00 AM - 7:00 PM
+auditorium,Auditorium,Academic,280,170,"Seminars, guest lectures and events.",During events
+ground,Sports Ground,Sports,260,40,"Cricket, football and athletics track.",6:00 AM - 7:00 PM

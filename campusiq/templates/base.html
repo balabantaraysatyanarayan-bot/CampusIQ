@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CampusIQ{% endblock %} · CampusIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+
+<body>
+
+  <div class="sky" aria-hidden="true">
+    <span class="glow-top"></span>
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="{{ url_for('home') }}">
+      <span class="logo-mark">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span>Campus<b>IQ</b></span>
+    </a>
+    <nav class="links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('study') }}" class="{{ 'on' if request.endpoint == 'study' }}">Study Help</a>
+      <a href="{{ url_for('events') }}" class="{{ 'on' if request.endpoint == 'events' }}">Events &amp; Notices</a>
+      <a href="{{ url_for('navigation') }}" class="{{ 'on' if request.endpoint == 'navigation' }}">Campus Navigation</a>
+      <a href="{{ url_for('college') }}" class="{{ 'on' if request.endpoint == 'college' }}">College Info</a>
+      <div class="drop">
+        <span class="drop-btn {{ 'on' if request.endpoint in ('academic', 'timetable', 'library', 'assistant') }}" tabindex="0">More <i>▾</i></span>
+        <div class="drop-menu">
+          <a href="{{ url_for('academic') }}" class="{{ 'on' if request.endpoint == 'academic' }}">Academic Queries</a>
+          <a href="{{ url_for('timetable') }}" class="{{ 'on' if request.endpoint == 'timetable' }}">Time Table &amp; Exams</a>
+          <a href="{{ url_for('library') }}" class="{{ 'on' if request.endpoint == 'library' }}">Library</a>
+          <a href="{{ url_for('assistant') }}" class="{{ 'on' if request.endpoint == 'assistant' }}">General Assistance</a>
+        </div>
+      </div>
+      <a href="{{ url_for('chat') }}" class="{{ 'on' if request.endpoint == 'chat' }}">Chat</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'on' if request.endpoint == 'contact' }}">Contact</a>
+    </nav>
+    <a class="btn start" href="{{ url_for('chat') }}"><span>Get Started</span><i>→</i></a>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      {% block hero %}{% endblock %}
+    </section>
+
+    <div class="sheet">
+      {% block content %}{% endblock %}
+      <footer class="footer"><p>© CampusIQ · AI Power Smart Campus Assistant</p></footer>
+    </div>
+  </main>
+</body>
+</html>

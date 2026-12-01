@@ -1,0 +1,16 @@
+id,kind,title,category,offset_days,time,venue,description,priority
+1,notice,Mid-semester exam time table released,Academic,-2,All day,Notice board,The mid-semester time table is now available. Check your section schedule.,important
+2,notice,Library timings extended for exams,Academic,-1,8:00 AM - 10:00 PM,Central Library,Library stays open longer during the exam period.,normal
+3,event,AI and Machine Learning Workshop,Workshop,2,10:00 AM,Seminar Hall,Hands-on beginner session on Python for ML. Bring your laptop.,normal
+4,event,Inter-department Cricket Tournament,Sports,3,3:00 PM,Sports Ground,Quarter-final matches. Come and support your department.,normal
+5,notice,Fee payment last date,Academic,4,Before 5:00 PM,Accounts Office,Last date to pay the semester fee without a fine.,important
+6,event,Campus Placement Talk,Placement,5,11:00 AM,Auditorium,Pre-placement talk by visiting company representatives.,important
+7,event,Annual Cultural Fest - Day 1,Cultural,9,4:00 PM,Open Air Theatre,"Music, dance and drama performances by students.",normal
+8,event,Annual Cultural Fest - Day 2,Cultural,10,4:00 PM,Open Air Theatre,Finals and the prize distribution ceremony.,normal
+9,event,Resume Building Session,Placement,7,2:00 PM,Seminar Hall,Learn how to write a strong one-page resume.,normal
+10,notice,Hostel mess menu updated,Campus,1,All day,Mess Hall,The weekly menu has changed. See the mess notice board.,normal
+11,event,Hackathon: Build for Campus,Workshop,14,9:00 AM,CS Lab Block,A 24-hour team hackathon. Teams of 3 or 4.,important
+12,event,Blood Donation Camp,Campus,6,10:00 AM,Medical Room,Organised with a local hospital. All are welcome.,normal
+13,notice,Holiday on account of a festival,Campus,12,All day,Notice board,The college remains closed. Classes resume the next day.,normal
+14,event,Inter-college Football Match,Sports,18,4:00 PM,Sports Ground,Home match against a visiting team.,normal
+15,event,Guest Lecture: Careers in Data Science,Academic,8,12:00 PM,Auditorium,"A talk on skills, projects and career paths in data science.",normal

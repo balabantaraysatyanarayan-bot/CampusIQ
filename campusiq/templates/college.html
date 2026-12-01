@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Info · CampusIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/study.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/logic.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/college.css') }}">
+</head>
+
+<body>
+
+  <!-- Live background -->
+  <div class="sky" aria-hidden="true">
+    <span class="glow-top"></span>
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <a class="logo" href="{{ url_for('home') }}">
+      <span class="logo-mark">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span>Campus<b>IQ</b></span>
+    </a>
+
+    <a class="btn start" href="{{ url_for('home') }}"><span>Back to home</span><i>→</i></a>
+  </header>
+
+  <main>
+
+    <!-- Page hero -->
+    <section class="page-hero">
+
+      <div class="ph-copy">
+        <p class="crumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><b>College Info</b></p>
+
+        <h1>
+          <span class="ai"><svg class="spark" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6L12 1Z" fill="currentColor"/></svg>College</span><br>Info
+        </h1>
+        <div class="line"></div>
+        <p class="sub">Departments, admissions, fees, facilities and contacts. Everything about your college, clear and in one place.</p>
+
+        <div class="cta">
+          <a class="btn primary" href="#info">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+            <span>Explore Info</span>
+          </a>
+          <a class="btn ghost" href="#contact-info"><span>Contact Us</span></a>
+        </div>
+      </div>
+
+      <div class="ph-visual">
+        <span class="tag t1"><span class="tick">✓</span> Info verified</span>
+        <span class="tag t2"><span class="spk">✦</span> Ask anything</span>
+
+        <div class="demo">
+          <div class="demo-head">
+            <span class="av">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v9M19 10v9M9 10v9M15 10v9M3 20h18"/></svg>
+            </span>
+            <div><b>Quick Facts</b><small><span class="dot"></span> your college</small></div>
+          </div>
+
+          <div class="fact-row">
+            <span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><small>Location</small><b>GITAM · Bhubaneswar, Odisha</b></div>
+          </div>
+          <div class="fact-row">
+            <span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span>
+            <div><small>Programmes</small><b>B.Tech and more</b></div>
+          </div>
+          <div class="fact-row">
+            <span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><small>Office hours</small><b>9:30 AM – 5:00 PM</b></div>
+          </div>
+          <div class="fact-row">
+            <span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span>
+            <div><small>Help desk</small><b>Ask the campus assistant</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sheet">
+
+      <!-- Numbers (from your CSV files) -->
+      <section class="section">
+        <div class="stats">
+          <div class="stat reveal"><b>{{ all_depts|length }}</b><span>Departments</span></div>
+          <div class="stat reveal"><b>{{ totals.seats }}</b><span>Total seats</span></div>
+          <div class="stat reveal"><b>{{ totals.faculty }}</b><span>Faculty</span></div>
+          <div class="stat reveal"><b>{{ placed_now }}%</b><span>Placed (latest year)</span></div>
+        </div>
+        <p class="note">Numbers come from data/departments.csv and data/placement.csv. Replace them with your college's real data.</p>
+      </section>
+
+      <!-- Info cards -->
+      <section id="info" class="section">
+        <span class="eyebrow">KNOW YOUR COLLEGE</span>
+        <h2>All the info you need,<br><em>in one place</em></h2>
+        <p class="lead">Pick a topic, or ask the assistant directly.</p>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="icon"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v9M19 10v9M9 10v9M15 10v9M3 20h18"/></svg></div>
+            <h3>About the College</h3>
+            <p>Our story, vision and what makes the campus special.</p>
+            <a href="{{ url_for('chat', q='Tell me about the college') }}">Ask now <i>→</i></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg class="ic" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+            <h3>Courses &amp; Departments</h3>
+            <p>Programmes offered, branches and who to meet in each.</p>
+            <a href="#departments">Explore <i>→</i></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></svg></div>
+            <h3>Admissions</h3>
+            <p>Eligibility, important dates and how to apply step by step.</p>
+            <a href="{{ url_for('college', q='admission') }}#faq-result">Ask now <i>→</i></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg></div>
+            <h3>Fees &amp; Scholarships</h3>
+            <p>Fee structure, payment methods and scholarship options.</p>
+            <a href="#fees">Estimate fees <i>→</i></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg class="ic" viewBox="0 0 24 24"><path d="M3 20V8M3 14h18v6M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg></div>
+            <h3>Facilities</h3>
+            <p>Library, labs, hostels, sports, canteen and transport.</p>
+            <a href="{{ url_for('navigation') }}#places">Browse places <i>→</i></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div>
+            <h3>Rules &amp; Policies</h3>
+            <p>Attendance, exam rules, ID cards and campus guidelines.</p>
+            <a href="{{ url_for('college', q='ID card') }}#faq-result">Ask now <i>→</i></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Departments (from CSV) -->
+      <section id="departments" class="section">
+        <span class="eyebrow">DEPARTMENTS</span>
+        <h2>Find your <em>department</em></h2>
+
+        <div class="toolbar">
+          <a class="chip {{ 'on' if code == 'all' }}" href="{{ url_for('college') }}#departments">All</a>
+          {% for d in all_depts %}
+          <a class="chip {{ 'on' if code == d.code }}" href="{{ url_for('college', dept=d.code) }}#departments">{{ d.code }}</a>
+          {% endfor %}
+        </div>
+
+        <div class="depts">
+          {% for d in depts %}
+          <div class="dept reveal">
+            <span class="d-ic">{{ d.code }}</span>
+            <div><b>{{ d.name }}</b><small>{{ d.intake }} seats · {{ d.faculty }} faculty · {{ d.labs }} labs · {{ d.programs }}</small></div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="grid-2" style="margin-top:40px">
+          <div class="chart-box"><h4>Seats by department</h4><img src="{{ intake_chart }}" alt="Bar chart of seats in each department"></div>
+          <div class="chart-box"><h4>Placement trend</h4><img src="{{ placement_chart }}" alt="Line chart of students placed each year"></div>
+        </div>
+        <p class="note">Charts are drawn by Python (Seaborn and Matplotlib) from your CSV files.</p>
+      </section>
+
+      <!-- FAQ search (NumPy) -->
+      <section id="faq" class="section">
+        <span class="eyebrow">COMMON QUESTIONS</span>
+        <h2>Quick <em>answers</em></h2>
+        <p class="lead">Type a question and Python finds the best matching answer.</p>
+
+        <form class="glass form" style="margin-top:34px" method="get" action="{{ url_for('college') }}#faq-result">
+          <label class="field"><span>Your question</span>
+            <input type="search" name="q" placeholder="Example: How do I get a bonafide certificate?" value="{{ q }}" autocomplete="off">
+          </label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit"><span>Search</span><i>→</i></button>
+            {% if q %}<a class="reset" href="{{ url_for('college') }}#faq">Clear</a>{% endif %}
+          </div>
+        </form>
+      </section>
+
+      {% if q %}
+      <div id="faq-result" class="section" style="padding-top:0">
+        <div class="result">
+          {% if faq_hits %}
+          <div class="stack">
+            {% for h in faq_hits %}
+            <article class="glass answer">
+              <div class="answer-top"><h4>{{ h.question }}</h4><span class="match">{{ h.score }}% match</span></div>
+              <p>{{ h.answer }}</p>
+              <div class="meter"><i style="width: {{ h.score }}%"></i></div>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="alert">I could not find that. Try words like bonafide, hostel, fee, wifi or ID card, or ask the administrative office.</div>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Fee estimator (NumPy) -->
+      <section id="fees" class="section">
+        <span class="eyebrow">FEE ESTIMATOR</span>
+        <h2>Plan your <em>course cost</em></h2>
+        <p class="lead">Type the fees from your college and see the total, with a yearly rise if fees increase.</p>
+
+        <form class="glass form" style="margin-top:34px" method="get" action="{{ url_for('college') }}#fee-result">
+          <div class="form-row">
+            <label class="field"><span>Tuition per year (Rs.)</span>
+              <input type="number" name="tuition" min="0" step="1000" placeholder="Your college's tuition" value="{{ tuition }}">
+            </label>
+            <label class="field"><span>Hostel and food per year (Rs.)</span>
+              <input type="number" name="hostel" min="0" step="1000" placeholder="0 if not needed" value="{{ hostel }}">
+            </label>
+            <label class="field"><span>Yearly fee increase (%)</span>
+              <input type="number" name="hike" min="0" max="25" step="0.5" value="{{ hike }}">
+            </label>
+            <label class="field"><span>Course years</span>
+              <input type="number" name="years" min="1" max="6" value="{{ years }}">
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit"><span>Calculate</span><i>→</i></button>
+            <a class="reset" href="{{ url_for('college') }}#fees">Reset</a>
+          </div>
+        </form>
+      </section>
+
+      <div id="fee-result" class="section" style="padding-top:0">
+      {% if fee_rows %}
+        <div class="result">
+          <h3 class="result-title"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg>Estimated cost</h3>
+          <div class="sum-row">
+            <div class="sum"><b>Rs. {{ fee_total|inr }}</b>total for {{ years }} year{{ '' if years == 1 else 's' }}</div>
+            <div class="sum"><b>Rs. {{ fee_rows[0].amount|inr }}</b>first year</div>
+            <div class="sum"><b>Rs. {{ fee_rows[-1].amount|inr }}</b>last year</div>
+          </div>
+          <div class="grid-2">
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>YEAR</th><th>COST (RS.)</th></tr></thead>
+                <tbody>{% for r in fee_rows %}<tr><td>Year {{ r.year }}</td><td class="num">{{ r.amount|inr }}</td></tr>{% endfor %}</tbody>
+                <tfoot><tr><td>Total</td><td>{{ fee_total|inr }}</td></tr></tfoot>
+              </table>
+            </div>
+            <div class="chart-box"><h4>Cost per year</h4><img src="{{ fee_chart }}" alt="Bar chart of the cost for each year"></div>
+          </div>
+          <p class="note">This is only an estimate from the numbers you typed. Check the official fee structure for exact amounts.</p>
+        </div>
+      {% endif %}
+      </div>
+
+      <!-- Contact -->
+      <section id="contact-info" class="section">
+        <span class="eyebrow">CONTACT</span>
+        <h2>Reach <em>us</em></h2>
+
+        <div class="contact-grid">
+          <ul class="info-list">
+            <li class="reveal"><span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Address</small><b>GITAM · Bhubaneswar, Odisha</b></div></li>
+            <li class="reveal"><span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><div><small>Phone</small><b>+91 00000 00000</b></div></li>
+            <li class="reveal"><span class="f-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></span><div><small>Email</small><b>info@yourcollege.edu</b></div></li>
+          </ul>
+
+          <div class="hours reveal">
+            <h3>Office hours</h3>
+            <div class="h-row"><span>Monday – Friday</span><b>9:30 AM – 5:00 PM</b></div>
+            <div class="h-row"><span>Saturday</span><b>9:30 AM – 1:00 PM</b></div>
+            <div class="h-row"><span>Sunday</span><b class="off">Closed</b></div>
+            <p class="note left">Sample timings. Replace with your college's real hours.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section">
+        <div class="band">
+          <h2>Still have a question?</h2>
+          <p>Ask your campus assistant about admissions, fees, rules or anything else.</p>
+          <a class="btn primary" href="{{ url_for('chat') }}"><span>Ask the Assistant</span><i class="arrow">→</i></a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>© CampusIQ · AI Power Smart Campus Assistant</p>
+      </footer>
+    </div>
+
+  </main>
+</body>
+</html>

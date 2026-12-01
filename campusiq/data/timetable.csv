@@ -1,0 +1,35 @@
+day,period,start,end,subject,code,room,faculty,kind
+Monday,1,09:00,09:50,Database Management Systems,DBMS,Room 201,Dr. A. Mishra,Theory
+Monday,2,09:50,10:40,Operating Systems,OS,Room 201,Prof. S. Patra,Theory
+Monday,3,10:50,11:40,Discrete Mathematics,DM,Room 201,Dr. R. Sahoo,Theory
+Monday,4,11:40,12:30,Data Structures,DS,Room 201,Prof. P. Nayak,Theory
+Monday,5,13:30,14:20,Python Programming,PY,CS Lab 1,Ms. L. Das,Lab
+Monday,6,14:20,15:10,Python Programming,PY,CS Lab 1,Ms. L. Das,Lab
+Tuesday,1,09:00,09:50,Operating Systems,OS,Room 202,Prof. S. Patra,Theory
+Tuesday,2,09:50,10:40,Database Management Systems,DBMS,Room 202,Dr. A. Mishra,Theory
+Tuesday,3,10:50,11:40,Computer Networks,CN,Room 202,Dr. B. Rout,Theory
+Tuesday,4,11:40,12:30,Discrete Mathematics,DM,Room 202,Dr. R. Sahoo,Theory
+Tuesday,5,13:30,14:20,Data Structures,DS,CS Lab 2,Prof. P. Nayak,Lab
+Tuesday,6,14:20,15:10,Data Structures,DS,CS Lab 2,Prof. P. Nayak,Lab
+Wednesday,1,09:00,09:50,Data Structures,DS,Room 201,Prof. P. Nayak,Theory
+Wednesday,2,09:50,10:40,Discrete Mathematics,DM,Room 201,Dr. R. Sahoo,Theory
+Wednesday,3,10:50,11:40,Database Management Systems,DBMS,Room 201,Dr. A. Mishra,Theory
+Wednesday,4,11:40,12:30,Computer Networks,CN,Room 201,Dr. B. Rout,Theory
+Wednesday,5,13:30,14:20,Operating Systems,OS,CS Lab 1,Prof. S. Patra,Lab
+Wednesday,6,14:20,15:10,Operating Systems,OS,CS Lab 1,Prof. S. Patra,Lab
+Thursday,1,09:00,09:50,Computer Networks,CN,Room 203,Dr. B. Rout,Theory
+Thursday,2,09:50,10:40,Data Structures,DS,Room 203,Prof. P. Nayak,Theory
+Thursday,3,10:50,11:40,Operating Systems,OS,Room 203,Prof. S. Patra,Theory
+Thursday,4,11:40,12:30,Database Management Systems,DBMS,Room 203,Dr. A. Mishra,Theory
+Thursday,5,13:30,14:20,Database Management Systems,DBMS,CS Lab 2,Dr. A. Mishra,Lab
+Thursday,6,14:20,15:10,Database Management Systems,DBMS,CS Lab 2,Dr. A. Mishra,Lab
+Friday,1,09:00,09:50,Discrete Mathematics,DM,Room 201,Dr. R. Sahoo,Theory
+Friday,2,09:50,10:40,Computer Networks,CN,Room 201,Dr. B. Rout,Theory
+Friday,3,10:50,11:40,Python Programming,PY,Room 201,Ms. L. Das,Theory
+Friday,4,11:40,12:30,Operating Systems,OS,Room 201,Prof. S. Patra,Theory
+Friday,5,13:30,14:20,Library hour,LIB,Library,,Library
+Friday,6,14:20,15:10,Library hour,LIB,Library,,Library
+Saturday,1,09:00,09:50,Python Programming,PY,Room 204,Ms. L. Das,Theory
+Saturday,2,09:50,10:40,Data Structures,DS,Room 204,Prof. P. Nayak,Theory
+Saturday,3,10:50,11:40,Mentoring hour,MEN,Room 204,,Mentoring
+Saturday,4,11:40,12:30,Mentoring hour,MEN,Room 204,,Mentoring

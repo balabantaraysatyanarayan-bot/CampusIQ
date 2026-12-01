@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events &amp; Notices · CampusIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/study.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/logic.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/events.css') }}">
+  <style>
+    /* the "notice" badge must not look like a notice row */
+    .bd.notice { display: inline-block; padding: 5px 13px; border-radius: 999px; gap: 0; overflow: visible; position: static; backdrop-filter: none; }
+    .bd.notice::before { display: none; }
+    .bd.notice:hover { transform: none; box-shadow: none; background: rgba(139,92,246,.14); border-color: rgba(139,92,246,.35); }
+  </style>
+</head>
+
+<body>
+
+  <!-- Live background -->
+  <div class="sky" aria-hidden="true">
+    <span class="glow-top"></span>
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <a class="logo" href="{{ url_for('home') }}">
+      <span class="logo-mark">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span>Campus<b>IQ</b></span>
+    </a>
+
+    <a class="btn start" href="{{ url_for('home') }}"><span>Back to home</span><i>→</i></a>
+  </header>
+
+  <main>
+
+    <!-- Page hero -->
+    <section class="page-hero">
+
+      <div class="ph-copy">
+        <p class="crumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><b>Events &amp; Notices</b></p>
+
+        <h1>
+          <span class="ai"><svg class="spark" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6L12 1Z" fill="currentColor"/></svg>Events</span><br>&amp; Notices
+        </h1>
+        <div class="line"></div>
+        <p class="sub">Exams, fests, holidays and fee dates. See every campus update in one place, and never miss a deadline again.</p>
+
+        <div class="cta">
+          <a class="btn primary" href="{{ url_for('events', kind='notice', when='all') }}#list">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+            <span>Latest Notices</span>
+          </a>
+          <a class="btn ghost" href="{{ url_for('events', kind='event') }}#list"><span>Browse Events</span></a>
+        </div>
+      </div>
+
+      <div class="ph-visual">
+        <span class="tag t1"><span class="tick">✓</span> Updated today</span>
+        <span class="tag t2"><span class="spk">✦</span> {{ stats.important }} important</span>
+
+        <div class="demo board">
+          <div class="demo-head">
+            <span class="av">
+              <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            </span>
+            <div><b>Notice Board</b><small><span class="dot"></span> live</small></div>
+          </div>
+
+          {% for it in (items|selectattr('offset_days', 'ge', 0)|list)[:3] %}
+          <div class="mini-row"><span class="mini-date"><b>{{ it.day }}</b>{{ it.month }}</span><div><b>{{ it.title }}</b><small>{{ it.venue }} · {{ it.time }}</small></div></div>
+          {% else %}
+          <div class="mini-row"><div><b>No upcoming items</b><small>Try “Everything” in the filter below</small></div></div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <div class="sheet">
+
+      <!-- Filter -->
+      <section id="filters" class="section">
+        <span class="eyebrow">STAY UPDATED</span>
+        <h2>Everything happening<br><em>on campus</em></h2>
+        <p class="lead">Pick a type, or use the filters to find exactly what you need.</p>
+
+        <div class="toolbar">
+          <a class="chip {{ 'on' if kind == 'all' }}" href="{{ url_for('events') }}#list">All</a>
+          <a class="chip {{ 'on' if kind == 'event' }}" href="{{ url_for('events', kind='event') }}#list">Events</a>
+          <a class="chip {{ 'on' if kind == 'notice' }}" href="{{ url_for('events', kind='notice', when='all') }}#list">Notices</a>
+        </div>
+
+        <form class="glass form" style="margin-top:34px" method="get" action="{{ url_for('events') }}#list">
+          <div class="form-row">
+            <label class="field"><span>Type</span>
+              <select name="kind">
+                <option value="all" {{ 'selected' if kind == 'all' }}>Events and notices</option>
+                <option value="event" {{ 'selected' if kind == 'event' }}>Events only</option>
+                <option value="notice" {{ 'selected' if kind == 'notice' }}>Notices only</option>
+              </select>
+            </label>
+            <label class="field"><span>Category</span>
+              <select name="category">
+                <option value="all">All categories</option>
+                {% for c in categories %}<option value="{{ c }}" {{ 'selected' if c == category }}>{{ c }}</option>{% endfor %}
+              </select>
+            </label>
+            <label class="field"><span>When</span>
+              <select name="when">
+                <option value="upcoming" {{ 'selected' if when == 'upcoming' }}>Upcoming</option>
+                <option value="week" {{ 'selected' if when == 'week' }}>Next 7 days</option>
+                <option value="month" {{ 'selected' if when == 'month' }}>Next 30 days</option>
+                <option value="past" {{ 'selected' if when == 'past' }}>Past</option>
+                <option value="all" {{ 'selected' if when == 'all' }}>Everything</option>
+              </select>
+            </label>
+          </div>
+          <label class="field"><span>Search</span>
+            <input type="search" name="q" placeholder="Search by title, venue or word…" value="{{ q }}" autocomplete="off">
+          </label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit"><span>Show Results</span><i>→</i></button>
+            <a class="reset" href="{{ url_for('events') }}">Reset</a>
+          </div>
+        </form>
+      </section>
+
+      <!-- Results -->
+      <section id="list" class="section">
+        <span class="eyebrow">RESULTS</span>
+        <h2>{{ items|length }} item{{ '' if items|length == 1 else 's' }} <em>found</em></h2>
+        <p class="lead">Dates are shown relative to today. Data comes from data/events.csv.</p>
+
+        {% if items %}
+        <div class="cards events">
+          {% for it in items %}
+          <article class="card event item reveal" data-type="{{ it.kind }}">
+            <div class="top">
+              <div class="date"><b>{{ it.day }}</b><span>{{ it.month }}</span></div>
+              <span class="bd {{ it.kind }}">{{ it.kind|capitalize }}</span>
+            </div>
+            <h3>{{ it.title }}</h3>
+            <p>{{ it.description }}</p>
+            <ul class="meta">
+              <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ it.time }}</li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ it.venue }}</li>
+              <li><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>{{ it.weekday }} · {{ it.when_label }}</li>
+            </ul>
+            <p style="margin-bottom:14px">
+              <span class="bd {{ it.category|lower }}">{{ it.category }}</span>
+              {% if it.priority == 'important' %}<span class="bd important">Important</span>{% endif %}
+            </p>
+            <a href="{{ url_for('chat', q=it.title) }}">Ask details <i>→</i></a>
+          </article>
+          {% endfor %}
+        </div>
+
+        {% if chart %}
+        <div class="chart-box" style="margin:40px auto 0; max-width:640px; text-align:left">
+          <h4>Shown results by category</h4>
+          <img src="{{ chart }}" alt="Bar chart counting results in each category">
+        </div>
+        {% endif %}
+        {% else %}
+          <div class="alert" style="margin-top:40px">Nothing matches these filters. Try “Everything” under When, or clear the search word.</div>
+        {% endif %}
+      </section>
+
+      <!-- CTA -->
+      <section class="section">
+        <div class="band">
+          <h2>Never miss an update</h2>
+          <p>Ask the campus assistant about any event, notice or deadline, any time.</p>
+          <a class="btn primary" href="{{ url_for('chat') }}"><span>Ask the Assistant</span><i class="arrow">→</i></a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>© CampusIQ · AI Power Smart Campus Assistant</p>
+      </footer>
+    </div>
+
+  </main>
+</body>
+</html>
